@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="color-scheme" content="light">
+  <meta property="og:title" content="ART DICTIONARY — Từ điển Mĩ thuật Anh–Việt">
+  <meta property="og:description" content="Khám phá thuật ngữ Mĩ thuật Anh–Việt, nghe phát âm, học bằng flashcards và thử thách nhanh.">
+  <meta name="description" content="ART DICTIONARY – Từ điển Mĩ thuật Anh–Việt dành cho học sinh THCS. Tra cứu thuật ngữ, nghe phát âm, tìm hình minh họa và học qua ví dụ.">
+  <title>ART DICTIONARY — Từ điển Mĩ thuật Anh–Việt</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script defer src="assets/js/admin-config.js"></script>
+  <script defer src="assets/js/terms.js"></script>
+  <script defer src="assets/js/role-admin.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body>
+  <section class="role-gate" id="role-gate" role="dialog" aria-modal="true" aria-labelledby="role-gate-title">
+    <div class="role-gate-card">
+      <div class="role-gate-brand"><span class="brand-mark">A<span>.</span></span><span>ART DICTIONARY<small>ENGLISH — VIETNAMESE</small></span></div>
+      <div class="role-gate-art" aria-hidden="true"><span class="gate-orbit"></span><span class="gate-shape gate-shape-one"></span><span class="gate-shape gate-shape-two"></span><span class="gate-shape gate-shape-three">Aa</span></div>
+      <span class="eyebrow">YOUR CREATIVE LEARNING SPACE</span>
+      <h1 id="role-gate-title">Hôm nay bạn muốn<br><em>khám phá</em> điều gì?</h1>
+      <p class="role-gate-intro">Chọn không gian phù hợp để bắt đầu. Bạn có thể đổi chế độ bất cứ lúc nào.</p>
+      <div class="role-choice-grid">
+        <button class="role-choice role-student" type="button" id="choose-student"><span class="role-choice-icon">✳</span><strong>Học sinh</strong><small>Tra từ · Học tập · Ôn luyện</small><span class="role-choice-arrow">↗</span></button>
+        <button class="role-choice role-admin" type="button" id="choose-admin"><span class="role-choice-icon">✦</span><strong>Quản trị viên</strong><small>Quản lý và bổ sung từ vựng</small><span class="role-choice-arrow">↗</span></button>
+      </div>
+      <form class="admin-login-form" id="admin-login-form" hidden>
+        <label for="admin-password">Mật khẩu quản trị</label>
+        <div class="password-field"><input id="admin-password" type="password" placeholder="Nhập mật khẩu admin" autocomplete="current-password" required><button type="button" id="toggle-admin-password" aria-label="Hiện mật khẩu">◉</button></div>
+        <p class="login-error" id="login-error" role="alert" hidden>Mật khẩu chưa chính xác. Vui lòng thử lại.</p>
+        <div class="login-actions"><button type="button" class="button button-outline" id="back-role-choice">Quay lại</button><button type="submit" class="button button-dark">Đăng nhập quản trị ↗</button></div>
+        <button type="button" class="login-fallback" id="continue-as-student">Tiếp tục với quyền học sinh →</button>
+      </form>
+      <p class="role-gate-footnote">Một góc nhỏ để học từ mới, nuôi dưỡng ý tưởng và nhìn nghệ thuật theo cách riêng.</p>
+    </div>
+  </section>
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+  <header class="site-header" id="top">
+    <div class="header-inner page-shell">
+      <a class="brand" href="#top" aria-label="ART DICTIONARY — về trang chủ">
+        <span class="brand-mark" aria-hidden="true">A<span>.</span></span>
+        <span class="brand-copy"><strong>ART DICTIONARY</strong><small>ENGLISH — VIETNAMESE</small></span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Mở menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Điều hướng chính">
+        <a href="#topics">Chủ đề</a>
+        <a href="#dictionary">Từ điển</a>
+        <a href="#listen-watch">Nghe & xem</a>
+        <a href="#student-toolbox">Tiện ích</a>
+        <a href="#qr-studio">Mã QR</a>
+        <a href="#admin-studio" class="admin-nav-link" id="admin-nav-link" hidden>Quản trị</a>
+      </nav>
+      <div class="header-actions">
+        <span class="role-indicator" id="role-indicator">HỌC SINH</span>
+        <button class="role-switch" type="button" id="role-switch">Đổi chế độ</button>
+        <a class="header-cta" href="#dictionary">Khám phá từ vựng <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-section">
+      <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+      <div class="hero-grid page-shell">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> TỪ ĐIỂN MĨ THUẬT SỐ · THCS 8–9</div>
+          <h1>Ngôn ngữ của<br><em>nghệ thuật</em>,<br>trong tầm tay.</h1>
+          <p class="hero-description">Từ đường nét, màu sắc đến thiết kế và di sản văn hóa — khám phá thuật ngữ Mĩ thuật bằng tiếng Anh, hiểu nghĩa tiếng Việt và học cách vận dụng qua ví dụ trực quan.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#dictionary">Tra cứu thuật ngữ <span aria-hidden="true">↗</span></a>
+            <a class="button button-quiet" href="#topics"><span class="play-outline" aria-hidden="true">⌄</span> Khám phá chủ đề</a>
+          </div>
+          <div class="hero-proof-row" aria-label="Thông tin từ điển">
+            <div><strong id="hero-term-count">210</strong><span>mục từ theo chủ đề</span></div>
+            <span class="proof-divider" aria-hidden="true"></span>
+            <div><strong>04</strong><span>nhóm kiến thức</span></div>
+            <span class="proof-divider" aria-hidden="true"></span>
+            <div><strong id="hero-learned-count">0</strong><span>thuật ngữ đã học</span></div>
+          </div>
+        </div>
+        <div class="hero-art-wrap">
+          <div class="art-note art-note-top"><span class="note-dot coral"></span> LOOK CLOSER</div>
+          <img class="hero-art" src="assets/img/art-hero.svg" alt="Minh họa nghệ thuật trừu tượng với bảng màu, hình khối, nét vẽ và bố cục">
+          <div class="art-note art-note-bottom"><span class="note-dot blue"></span> LEARN BY SEEING</div>
+          <div class="hero-stamp" aria-hidden="true"><span>ART</span><span>MEETS</span><strong>ENGLISH</strong></div>
+        </div>
+      </div>
+      <div class="hero-bottom-line page-shell"><span>SEE THE WORD.</span><span>HEAR THE WORD.</span><span>USE THE WORD.</span><span class="line-arrow" aria-hidden="true">↓</span></div>
+    </section>
+
+    <section class="topics-section section-pad" id="topics">
+      <div class="page-shell">
+        <div class="section-heading section-heading-split">
+          <div>
+            <div class="eyebrow">01 / BẢN ĐỒ KIẾN THỨC</div>
+            <h2>Mỗi chủ đề, một<br><em>lăng kính mới.</em></h2>
+          </div>
+          <p>Chọn một mảng kiến thức để bắt đầu. Các chủ đề được thiết kế theo cấu trúc trong tài liệu hướng dẫn, giúp việc bổ sung thuật ngữ sau này dễ dàng hơn.</p>
+        </div>
+        <div class="topic-grid" id="topic-grid" aria-label="Các chủ đề từ điển">
+          <a class="topic-card topic-card-elements" href="#dictionary" data-topic="art-elements">
+            <div class="topic-card-top"><span class="topic-number">01</span><span class="topic-arrow" aria-hidden="true">↗</span></div>
+            <div class="topic-art topic-art-elements" aria-hidden="true"><span class="shape shape-circle"></span><span class="shape shape-square"></span><span class="shape shape-line"></span><span class="shape shape-triangle"></span></div>
+            <div class="topic-card-bottom"><h3>Art Elements</h3><p>Các yếu tố tạo hình</p><span class="topic-count" data-category-count="art-elements">30 thuật ngữ</span></div>
+          </a>
+          <a class="topic-card topic-card-design" href="#dictionary" data-topic="graphic-design">
+            <div class="topic-card-top"><span class="topic-number">02</span><span class="topic-arrow" aria-hidden="true">↗</span></div>
+            <div class="topic-art topic-art-design" aria-hidden="true"><span class="type-large">Aa</span><span class="type-small">DESIGN<br>WITH INTENT</span><span class="type-square"></span></div>
+            <div class="topic-card-bottom"><h3>Graphic Design</h3><p>Thiết kế đồ họa</p><span class="topic-count" data-category-count="graphic-design">60 thuật ngữ</span></div>
+          </a>
+          <a class="topic-card topic-card-fashion" href="#dictionary" data-topic="fashion-patterns">
+            <div class="topic-card-top"><span class="topic-number">03</span><span class="topic-arrow" aria-hidden="true">↗</span></div>
+            <div class="topic-art topic-art-fashion" aria-hidden="true"><span class="pattern-ring"></span><span class="pattern-flower">✳</span><span class="pattern-pill"></span><span class="pattern-dots">····<br>····<br>····</span></div>
+            <div class="topic-card-bottom"><h3>Fashion & Patterns</h3><p>Thời trang và họa tiết</p><span class="topic-count" data-category-count="fashion-patterns">60 thuật ngữ</span></div>
+          </a>
+          <a class="topic-card topic-card-heritage" href="#dictionary" data-topic="art-heritage">
+            <div class="topic-card-top"><span class="topic-number">04</span><span class="topic-arrow" aria-hidden="true">↗</span></div>
+            <div class="topic-art topic-art-heritage" aria-hidden="true"><span class="heritage-arch"></span><span class="heritage-sun"></span><span class="heritage-step"></span></div>
+            <div class="topic-card-bottom"><h3>Art & Heritage</h3><p>Nghệ thuật và di sản</p><span class="topic-count" data-category-count="art-heritage">60 thuật ngữ</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="dictionary-section section-pad" id="dictionary">
+      <div class="page-shell">
+        <div class="section-heading section-heading-split dictionary-heading">
+          <div><div class="eyebrow">02 / TRA CỨU THÔNG MINH</div><h2>Từ điển <em>của bạn.</em></h2></div>
+          <div class="dictionary-heading-right"><p>Tìm nhanh bằng tiếng Anh hoặc tiếng Việt. Mở từng thẻ để xem gợi ý hình ảnh, câu mẫu và phát âm.</p><div class="dictionary-quick-actions"><button class="text-button study-toggle-button" type="button" id="study-toggle-btn" aria-expanded="false" aria-controls="study-center">✦ Mở phòng học nhanh <span aria-hidden="true">↗</span></button><button class="text-button" type="button" id="word-of-day-btn">✧ Khám phá từ ngẫu nhiên</button></div></div>
+        </div>
+        <div class="search-panel">
+          <div class="search-input-wrap"><span class="search-icon" aria-hidden="true">⌕</span><label class="visually-hidden" for="search-input">Tìm thuật ngữ</label><input id="search-input" type="search" placeholder="Tìm thuật ngữ: composition, bố cục, pattern…" autocomplete="off"><kbd>⌘ K</kbd></div>
+          <button class="button button-dark search-button" id="search-button" type="button">Tìm kiếm <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="dictionary-toolbar">
+          <div class="filter-group" id="category-filters" aria-label="Lọc theo chủ đề">
+            <button type="button" class="filter-chip is-active" data-category-filter="all" aria-pressed="true">Tất cả <span id="all-count">210</span></button>
+            <button type="button" class="filter-chip" data-category-filter="art-elements" aria-pressed="false">Art Elements</button>
+            <button type="button" class="filter-chip" data-category-filter="graphic-design" aria-pressed="false">Graphic Design</button>
+            <button type="button" class="filter-chip" data-category-filter="fashion-patterns" aria-pressed="false">Fashion & Patterns</button>
+            <button type="button" class="filter-chip" data-category-filter="art-heritage" aria-pressed="false">Art & Heritage</button>
+          </div>
+          <div class="toolbar-right">
+            <button type="button" class="favorite-filter" id="favorites-toggle" aria-pressed="false"><span aria-hidden="true">♡</span> Đã lưu <b id="favorite-count">0</b></button><button type="button" class="favorite-filter learned-filter" id="learned-toggle" aria-pressed="false"><span aria-hidden="true">✓</span> Đã học <b id="learned-count">0</b></button>
+            <label class="visually-hidden" for="sort-select">Sắp xếp từ vựng</label><select id="sort-select" class="sort-select"><option value="source">Theo tài liệu</option><option value="az">A → Z</option><option value="vi">Nghĩa tiếng Việt</option></select>
+          </div>
+        </div>
+        <section class="study-center" id="study-center" hidden aria-labelledby="study-center-title">
+          <div class="study-center-header">
+            <div class="study-center-copy"><span class="study-overline">MINI LEARNING STUDIO · HỌC QUA TƯƠNG TÁC</span><h3 id="study-center-title">Biến từ vựng thành <em>trí nhớ.</em></h3><p>Ôn bằng thẻ lật hoặc thử sức với câu hỏi nhanh. Tiến độ đã học được lưu trên thiết bị này.</p></div>
+            <div class="study-progress-card"><span class="progress-orbit" aria-hidden="true">✳</span><strong id="study-learned-summary">0 / 210</strong><small>thuật ngữ đã học</small><div class="progress-track"><span id="study-progress-fill"></span></div></div>
+          </div>
+          <div class="study-mode-tabs" role="tablist" aria-label="Chế độ học">
+            <button type="button" role="tab" class="is-active" aria-selected="true" data-study-mode="flashcards">▣ Thẻ ghi nhớ</button>
+            <button type="button" role="tab" aria-selected="false" data-study-mode="quiz">✦ Thử thách nhanh</button>
+          </div>
+          <div class="study-pane" id="flashcards-pane" role="tabpanel">
+            <div class="flashcard-layout">
+              <div class="flashcard-scene" id="flashcard" role="button" tabindex="0" aria-label="Chạm để lật thẻ từ vựng">
+                <div class="flashcard-inner" id="flashcard-inner">
+                  <div class="flashcard-face flashcard-front"><span class="flashcard-kicker" id="flashcard-category">ART ELEMENTS · ENGLISH TERM</span><span class="flashcard-term" id="flashcard-term">Composition</span><span class="flashcard-ipa" id="flashcard-ipa">/ˌkɒm.pəˈzɪʃ.ən/</span><span class="flashcard-decoration" aria-hidden="true">Aa</span><span class="flashcard-hint">Chạm vào thẻ để xem nghĩa <b>↻</b></span></div>
+                  <div class="flashcard-face flashcard-back"><span class="flashcard-kicker">MEANING · NGHĨA TIẾNG VIỆT</span><span class="flashcard-meaning" id="flashcard-meaning">Bố cục</span><p class="flashcard-example" id="flashcard-example">The composition is balanced.</p><p class="flashcard-translation" id="flashcard-translation">Bố cục cân đối.</p><span class="flashcard-hint">Chạm để quay lại từ tiếng Anh <b>↻</b></span></div>
+                </div>
+              </div>
+              <div class="flashcard-side">
+                <span class="study-overline">YOUR STUDY SESSION</span><h4>Học một từ,<br><em>nhớ một điều.</em></h4><p id="flashcard-guidance">Đọc từ tiếng Anh, thử nhớ nghĩa rồi lật thẻ để tự kiểm tra.</p>
+                <div class="flashcard-position"><span id="study-position">01</span><div class="mini-progress"><span id="study-card-progress"></span></div><span id="study-total">210</span></div>
+                <div class="flashcard-nav"><button class="round-nav-button" type="button" id="study-prev" aria-label="Thẻ trước">←</button><button class="button button-dark" type="button" id="study-mark-learned">✓ Mình đã nhớ</button><button class="round-nav-button" type="button" id="study-next" aria-label="Thẻ tiếp theo">→</button></div>
+                <button type="button" class="study-skip-button" id="study-skip">Chưa nhớ, chuyển từ khác ↗</button>
+              </div>
+            </div>
+          </div>
+          <div class="study-pane quiz-pane" id="quiz-pane" role="tabpanel" hidden>
+            <div class="quiz-heading"><div><span class="study-overline">QUICK ART VOCAB CHALLENGE</span><h4 id="quiz-question">“Bố cục” trong tiếng Anh là gì?</h4><p>Chọn một đáp án đúng nhất. Mỗi lượt gồm 4 câu hỏi ngẫu nhiên từ bộ từ đang lọc.</p></div><div class="quiz-score"><strong id="quiz-score">0</strong><span>điểm</span></div></div>
+            <div class="quiz-options" id="quiz-options"></div>
+            <div class="quiz-feedback" id="quiz-feedback" aria-live="polite">Chọn một đáp án để xem kết quả.</div>
+            <div class="quiz-footer"><span id="quiz-progress-label">Câu 1 / 4</span><button type="button" class="button button-dark" id="quiz-next" disabled>Câu tiếp theo <span aria-hidden="true">→</span></button></div>
+          </div>
+        </section>
+        <div class="results-meta"><p id="results-count" aria-live="polite">Đang hiển thị 210 mục từ</p><button class="clear-filters" type="button" id="clear-filters">Xóa bộ lọc <span aria-hidden="true">×</span></button></div>
+        <div class="word-grid" id="word-grid" aria-live="polite"></div>
+        <div class="load-more-wrap" id="load-more-wrap" hidden><p id="load-more-info">Đã xem 24 / 210 mục từ</p><button class="button button-outline load-more-button" type="button" id="load-more">Xem thêm thuật ngữ <span aria-hidden="true">↓</span></button></div>
+        <div class="empty-state" id="empty-state" hidden><div class="empty-illustration" aria-hidden="true">⌕</div><h3>Chưa tìm thấy thuật ngữ</h3><p>Thử một từ khóa khác hoặc chọn “Tất cả” để xem toàn bộ từ vựng.</p><button class="button button-outline" id="empty-reset" type="button">Xóa bộ lọc</button></div>
+        <div class="dictionary-footer-note"><span class="small-spark" aria-hidden="true">✳</span><span><strong>Mẹo học:</strong> Đừng chỉ nhớ nghĩa — hãy nghe cách đọc, quan sát ví dụ và thử dùng từ trong sản phẩm Mĩ thuật của bạn.</span></div>
+      </div>
+    </section>
+
+    <section class="toolbox-section section-pad" id="student-toolbox">
+      <div class="page-shell">
+        <div class="section-heading section-heading-split">
+          <div><div class="eyebrow">03 / YOUR LEARNING DESK</div><h2>Một góc nhỏ để<br><em>tiến bộ mỗi ngày.</em></h2></div>
+          <p>Cài mục tiêu học tập, tập trung theo phiên và lưu lại những thuật ngữ bạn muốn ghi nhớ. Dữ liệu cá nhân được lưu trên trình duyệt của thiết bị này.</p>
+        </div>
+        <div class="toolbox-grid">
+          <article class="tool-card daily-goal-card">
+            <div class="tool-card-head"><span class="tool-icon">✳</span><span class="tool-label">DAILY PROGRESS</span><span class="tool-status" id="daily-goal-status">BẮT ĐẦU NHẸ NHÀNG</span></div>
+            <h3>Mục tiêu hôm nay</h3>
+            <p>Đánh dấu những từ mới bạn đã học để theo dõi nhịp học mỗi ngày.</p>
+            <div class="daily-progress-numbers"><strong id="daily-learned-count">0</strong><span>/</span><label for="daily-goal-input">mục tiêu</label><input id="daily-goal-input" type="number" min="1" max="50" value="5" aria-label="Số từ mục tiêu mỗi ngày"></div>
+            <div class="daily-track"><span id="daily-progress-fill"></span></div>
+            <small id="daily-progress-caption">Hãy chọn 5 từ để bắt đầu mục tiêu hôm nay.</small>
+          </article>
+          <article class="tool-card focus-card">
+            <div class="tool-card-head"><span class="tool-icon">◷</span><span class="tool-label">FOCUS TIMER</span><span class="tool-status">POMODORO</span></div>
+            <h3>Thời gian tập trung</h3>
+            <p>Một phiên học ngắn giúp bạn dành trọn sự chú ý cho từ vựng.</p>
+            <div class="focus-clock" id="focus-clock" aria-live="off">25:00</div>
+            <div class="timer-presets"><button type="button" data-timer-minutes="5">5 phút</button><button type="button" data-timer-minutes="15">15 phút</button><button type="button" data-timer-minutes="25" class="is-active">25 phút</button></div>
+            <div class="focus-actions"><button class="button button-dark" type="button" id="timer-start">Bắt đầu</button><button class="button button-outline" type="button" id="timer-reset">Đặt lại</button></div>
+            <small id="timer-status">Sẵn sàng cho một phiên tập trung.</small>
+          </article>
+          <article class="tool-card notebook-card">
+            <div class="tool-card-head"><span class="tool-icon">✎</span><span class="tool-label">MY WORD NOTEBOOK</span><span class="tool-status" id="notebook-count">0 GHI CHÚ</span></div>
+            <h3>Sổ tay từ vựng riêng</h3>
+            <p>Lưu những từ ngoài bộ từ điển để bạn tự ôn tập.</p>
+            <form id="personal-word-form" class="notebook-form">
+              <label class="visually-hidden" for="personal-word">Từ tiếng Anh</label><input id="personal-word" type="text" placeholder="English word" maxlength="80" required>
+              <label class="visually-hidden" for="personal-meaning">Nghĩa tiếng Việt</label><input id="personal-meaning" type="text" placeholder="Nghĩa tiếng Việt" maxlength="160" required>
+              <button class="button button-coral" type="submit">Lưu vào sổ tay +</button>
+            </form>
+            <div class="notebook-list" id="personal-word-list"><p class="notebook-empty">Những từ bạn tự lưu sẽ xuất hiện ở đây.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-section section-pad" id="admin-studio" hidden>
+      <div class="page-shell">
+        <div class="admin-heading">
+          <div><div class="eyebrow">ADMIN WORKSPACE · QUẢN TRỊ NỘI DUNG</div><h2>Studio <em>quản trị.</em></h2><p>Thêm thuật ngữ mới vào từ điển, chỉnh sửa nội dung do quản trị viên tạo và xuất dữ liệu để sao lưu.</p></div>
+          <div class="admin-status-card"><span class="admin-status-dot"></span><div><strong>ADMIN MODE</strong><small>Đang đăng nhập trên thiết bị này</small></div></div>
+        </div>
+        <div class="admin-stats-grid">
+          <article class="admin-stat"><span>TỔNG THUẬT NGỮ</span><strong id="admin-total-terms">210</strong><small>Trong từ điển hiện tại</small></article>
+          <article class="admin-stat"><span>TỪ DO ADMIN THÊM</span><strong id="admin-custom-terms">0</strong><small>Được lưu trên thiết bị này</small></article>
+          <article class="admin-stat"><span>CHỦ ĐỀ</span><strong>04</strong><small>Nhóm nội dung hiện có</small></article>
+          <article class="admin-stat"><span>HỌC SINH ĐÃ GHI NHỚ</span><strong id="admin-learned-terms">0</strong><small>Trên trình duyệt hiện tại</small></article>
+        </div>
+        <div class="admin-workspace-grid">
+          <section class="admin-form-card">
+            <div class="admin-card-heading"><div><span class="tool-label">VOCABULARY EDITOR</span><h3 id="admin-form-title">Thêm từ vựng mới</h3></div><span class="admin-form-badge" id="admin-form-mode">NEW ENTRY</span></div>
+            <form id="admin-term-form" class="admin-term-form">
+              <input type="hidden" id="admin-edit-id">
+              <div class="form-field"><label for="admin-term">Từ tiếng Anh <span>*</span></label><input id="admin-term" type="text" placeholder="Ví dụ: Visual hierarchy" maxlength="100" required></div>
+              <div class="form-field"><label for="admin-meaning">Nghĩa tiếng Việt <span>*</span></label><input id="admin-meaning" type="text" placeholder="Ví dụ: Thứ bậc thị giác" maxlength="180" required></div>
+              <div class="admin-form-row"><div class="form-field"><label for="admin-category">Chủ đề <span>*</span></label><select id="admin-category" required><option value="art-elements">Art Elements</option><option value="graphic-design" selected>Graphic Design</option><option value="fashion-patterns">Fashion & Patterns</option><option value="art-heritage">Art & Heritage</option></select></div><div class="form-field"><label for="admin-ipa">Phiên âm IPA</label><input id="admin-ipa" type="text" placeholder="/ˈvɪʒuəl/" maxlength="80"></div></div>
+              <div class="form-field"><label for="admin-visual">Giải thích / gợi ý hình minh họa</label><textarea id="admin-visual" rows="2" maxlength="400" placeholder="Mô tả ngắn cách nhận biết hoặc vận dụng thuật ngữ..."></textarea></div>
+              <div class="form-field"><label for="admin-example">Ví dụ tiếng Anh</label><input id="admin-example" type="text" maxlength="240" placeholder="Visual hierarchy guides the viewer's attention."></div>
+              <div class="form-field"><label for="admin-example-vi">Dịch ví dụ</label><input id="admin-example-vi" type="text" maxlength="240" placeholder="Thứ bậc thị giác hướng sự chú ý của người xem."></div>
+              <div class="admin-form-actions"><button class="button button-dark" type="submit" id="admin-save-term">＋ Thêm vào từ điển</button><button class="button button-outline" type="button" id="admin-cancel-edit" hidden>Hủy chỉnh sửa</button></div>
+              <p class="admin-form-hint" id="admin-form-hint">Các mục từ mới sẽ xuất hiện ngay trong danh sách tra cứu sau khi lưu.</p>
+            </form>
+          </section>
+          <section class="admin-manage-card">
+            <div class="admin-card-heading"><div><span class="tool-label">CONTENT LIBRARY</span><h3>Kho từ đã thêm</h3></div><span class="admin-count-pill" id="admin-library-count">0 mục</span></div>
+            <div class="admin-library-toolbar"><input id="admin-library-search" type="search" placeholder="Tìm trong từ admin đã thêm..."><select id="admin-library-filter" aria-label="Lọc kho từ"><option value="all">Tất cả chủ đề</option><option value="art-elements">Art Elements</option><option value="graphic-design">Graphic Design</option><option value="fashion-patterns">Fashion & Patterns</option><option value="art-heritage">Art & Heritage</option></select></div>
+            <div class="admin-word-list" id="admin-word-list"><div class="admin-empty">Chưa có từ do admin thêm. Hãy tạo mục từ đầu tiên ở bên trái.</div></div>
+          </section>
+        </div>
+        <section class="admin-data-tools">
+          <div><span class="tool-label">BACKUP & PORTABILITY</span><h3>Quản lý dữ liệu</h3><p>Sao lưu từ do admin thêm dưới dạng JSON hoặc CSV; có thể nhập lại JSON trên cùng website.</p></div>
+          <div class="admin-data-actions"><button type="button" class="button button-outline" id="admin-export-json">↓ Xuất JSON</button><button type="button" class="button button-outline" id="admin-export-csv">↓ Xuất CSV</button><label class="button button-outline import-button" for="admin-import-file">↑ Nhập JSON<input id="admin-import-file" type="file" accept="application/json,.json" hidden></label><button type="button" class="button button-danger-quiet" id="admin-clear-custom">Xóa từ admin</button></div>
+        </section>
+        <p class="admin-security-note"><strong>Lưu ý về quyền quản trị:</strong> Phiên bản này là website tĩnh. Mật khẩu chỉ khóa giao diện trên trình duyệt, còn dữ liệu được lưu ở thiết bị hiện tại; người có quyền truy cập mã nguồn vẫn có thể xem hoặc thay đổi cơ chế này. Muốn dùng nhiều thiết bị và bảo mật thật, cần kết nối máy chủ/cơ sở dữ liệu có xác thực.</p>
+      </div>
+    </section>
+
+    <section class="listen-section section-pad" id="listen-watch">
+      <div class="page-shell">
+        <div class="section-heading section-heading-split">
+          <div><div class="eyebrow">04 / HỌC QUA ÂM THANH & HÌNH ẢNH</div><h2>Nghe, nhìn,<br><em>rồi vận dụng.</em></h2></div>
+          <p>Hãy kết hợp phát âm với quan sát sản phẩm thực tế. Các liên kết tìm kiếm bên dưới giúp giáo viên lựa chọn video và hình ảnh phù hợp với bài học, đồng thời kiểm tra nguồn sử dụng trước khi đưa vào lớp.</p>
+        </div>
+        <div class="listen-layout">
+          <div class="listen-feature">
+            <div class="listen-feature-top"><span class="feature-overline">PRONUNCIATION LAB</span><span class="audio-orbit" aria-hidden="true">♫</span></div>
+            <div class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <h3>Nghe thuật ngữ<br>bằng một chạm.</h3>
+            <p>Chọn bất kỳ thẻ từ vựng và bấm biểu tượng loa để nghe phát âm tiếng Anh bằng giọng đọc có sẵn trên thiết bị. Bạn cũng có thể mở từ điển Cambridge để đối chiếu.</p>
+            <div class="listen-demo"><span class="demo-word">composition</span><button type="button" class="round-audio" data-say="composition" aria-label="Nghe phát âm composition">▶</button><span class="demo-ipa">/ˌkɒm.pəˈzɪʃ.ən/</span></div>
+            <p class="micro-note">Chất lượng giọng đọc phụ thuộc trình duyệt và thiết bị.</p>
+          </div>
+          <div class="video-library">
+            <div class="video-library-heading"><div><span class="feature-overline">WATCH & LEARN</span><h3>Thư viện gợi ý</h3></div><span class="library-index">01 — 04</span></div>
+            <a class="video-row" href="https://www.youtube.com/results?search_query=art+elements+line+shape+color+texture+for+students" target="_blank" rel="noopener noreferrer"><span class="video-thumb thumb-elements"><span>◒</span><i>01</i></span><span class="video-row-copy"><strong>Art Elements in Practice</strong><small>Đường nét · Màu sắc · Hình khối · Chất cảm</small></span><span class="video-link-arrow" aria-hidden="true">↗</span></a>
+            <a class="video-row" href="https://www.youtube.com/results?search_query=graphic+design+poster+layout+typography+basics" target="_blank" rel="noopener noreferrer"><span class="video-thumb thumb-design"><span>Aa</span><i>02</i></span><span class="video-row-copy"><strong>Inside Graphic Design</strong><small>Áp phích · Bố cục · Nghệ thuật chữ</small></span><span class="video-link-arrow" aria-hidden="true">↗</span></a>
+            <a class="video-row" href="https://www.youtube.com/results?search_query=Vietnamese+traditional+patterns+textile+fashion+design" target="_blank" rel="noopener noreferrer"><span class="video-thumb thumb-fashion"><span>✳</span><i>03</i></span><span class="video-row-copy"><strong>Patterns & Fashion</strong><small>Trang phục truyền thống · Họa tiết · Chất liệu</small></span><span class="video-link-arrow" aria-hidden="true">↗</span></a>
+            <a class="video-row" href="https://www.youtube.com/results?search_query=Vietnam+cultural+heritage+traditional+craft+art+education" target="_blank" rel="noopener noreferrer"><span class="video-thumb thumb-heritage"><span>⌂</span><i>04</i></span><span class="video-row-copy"><strong>Art & Cultural Heritage</strong><small>Di sản · Nghề thủ công · Bảo tồn văn hóa</small></span><span class="video-link-arrow" aria-hidden="true">↗</span></a>
+            <p class="micro-note video-note">Đây là liên kết tìm kiếm theo chủ đề, chưa phải danh sách video đã được thẩm định. Giáo viên nên chọn video cụ thể và kiểm tra quyền nhúng trước khi sử dụng.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="qr-section section-pad" id="qr-studio">
+      <div class="page-shell">
+        <div class="qr-heading-row"><div><div class="eyebrow eyebrow-light">05 / KẾT NỐI LỚP HỌC</div><h2>Một mã QR.<br><em>Cả thế giới Mĩ thuật.</em></h2><p>Tạo mã QR cho trang chủ hoặc một chủ đề cụ thể. Sau khi website được xuất bản, dán địa chỉ hoạt động vào ô bên dưới rồi tạo mã để in trên phiếu học tập hoặc poster.</p></div><div class="qr-heading-mark" aria-hidden="true"><span>SCAN</span><span>TO</span><strong>LEARN</strong></div></div>
+        <div class="qr-studio-panel">
+          <div class="qr-controls">
+            <div class="form-field"><label for="site-url">Địa chỉ website đã xuất bản</label><input id="site-url" type="url" placeholder="https://ten-website-cua-ban.com" autocomplete="url"><small>Địa chỉ mẫu sẽ không tạo ra mã QR truy cập được. Hãy thay bằng URL thật sau khi xuất bản.</small></div>
+            <div class="form-field"><label for="qr-destination">Mã QR sẽ mở</label><select id="qr-destination"><option value="home">Trang chủ — Home</option><option value="art-elements">Art Elements — Các yếu tố tạo hình</option><option value="graphic-design">Graphic Design — Thiết kế đồ họa</option><option value="fashion-patterns">Fashion & Patterns — Thời trang và họa tiết</option><option value="art-heritage">Art & Heritage — Nghệ thuật và di sản</option><option value="listen-watch">Listen & Watch — Phát âm và video mẫu</option></select></div>
+            <div class="qr-actions"><button class="button button-coral" type="button" id="generate-qr">Tạo mã QR <span aria-hidden="true">↗</span></button><button class="button button-outline light-outline" type="button" id="copy-qr-url">Sao chép liên kết</button></div>
+            <p class="qr-status" id="qr-status" aria-live="polite">Nhập URL đã xuất bản để tạo mã QR cho lớp học.</p>
+          </div>
+          <div class="qr-preview-panel"><div class="qr-paper"><div id="qr-code" class="qr-code" aria-label="Bản xem trước mã QR"><div class="qr-placeholder"><span>QR</span><small>YOUR LINK<br>GOES HERE</small></div></div><div class="qr-paper-caption"><strong>SCAN TO LEARN</strong><span id="qr-caption">ART DICTIONARY · EN—VI</span></div></div><button class="download-qr" type="button" id="download-qr" disabled><span aria-hidden="true">↓</span> Tải mã QR dạng PNG</button></div>
+        </div>
+        <div class="qr-bottom-note"><span aria-hidden="true">✳</span><p><strong>Lưu ý:</strong> QR tĩnh gắn với đường dẫn cụ thể. Hãy kiểm tra bằng điện thoại sau khi xuất bản, bật quyền xem công khai phù hợp và đảm bảo các hình ảnh, âm thanh, video được nhúng cũng có quyền truy cập.</p></div>
+      </div>
+    </section>
+
+    <section class="how-section section-pad" id="how-to-use">
+      <div class="page-shell how-grid">
+        <div><div class="eyebrow">06 / HƯỚNG DẪN SỬ DỤNG</div><h2>Học theo cách<br><em>nhìn thấy được.</em></h2><p class="how-intro">Website phù hợp để dùng trên máy tính, máy tính bảng hoặc điện thoại. Học sinh có thể tự tra cứu trước khi làm sản phẩm; giáo viên có thể chiếu từ vựng và chia sẻ QR theo bài học.</p></div>
+        <div class="how-steps">
+          <article class="how-step"><span class="step-no">01</span><div><h3>Tìm từ khóa</h3><p>Nhập từ tiếng Anh hoặc nghĩa tiếng Việt, rồi dùng bộ lọc để giới hạn chủ đề.</p></div><span class="step-icon" aria-hidden="true">⌕</span></article>
+          <article class="how-step"><span class="step-no">02</span><div><h3>Nghe & đối chiếu</h3><p>Bấm nút loa để nghe phát âm; mở liên kết từ điển nếu cần kiểm tra phiên âm.</p></div><span class="step-icon" aria-hidden="true">♫</span></article>
+          <article class="how-step"><span class="step-no">03</span><div><h3>Quan sát ví dụ</h3><p>Xem gợi ý hình ảnh, câu mẫu và nguồn tham khảo. Ưu tiên tài nguyên có giấy phép phù hợp.</p></div><span class="step-icon" aria-hidden="true">◉</span></article>
+          <article class="how-step"><span class="step-no">04</span><div><h3>Quét QR để học</h3><p>Tạo mã QR sau khi website được xuất bản và đặt mã ở phiếu học tập hoặc góc Mĩ thuật.</p></div><span class="step-icon" aria-hidden="true">▦</span></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-shell footer-main"><a class="brand footer-brand" href="#top"><span class="brand-mark">A<span>.</span></span><span class="brand-copy"><strong>ART DICTIONARY</strong><small>ENGLISH — VIETNAMESE</small></span></a><p>Mỗi thuật ngữ mở ra một cách nhìn.<br><em>Every word opens a new perspective.</em></p><a class="back-top" href="#top">Về đầu trang ↑</a></div>
+    <div class="page-shell footer-bottom"><span>ART DICTIONARY · MĨ THUẬT 8–9</span><span>Dữ liệu khởi đầu dựa trên tài liệu hướng dẫn được cung cấp.</span><span>Thiết kế cho việc học và thực hành.</span></div>
+  </footer>
+
+  <dialog class="term-dialog" id="term-dialog" aria-labelledby="dialog-term">
+    <div class="dialog-topline"><span class="eyebrow">ART TERM · THUẬT NGỮ MĨ THUẬT</span><button class="dialog-close" id="dialog-close" type="button" aria-label="Đóng chi tiết">×</button></div>
+    <div id="dialog-content" class="dialog-content"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
